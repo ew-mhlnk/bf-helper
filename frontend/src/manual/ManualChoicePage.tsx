@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Play, Key, FilePlus, CheckCircle, FileText, Receipt, Printer, Settings, FileCheck, AlertTriangle, ListTodo, Lock } from 'lucide-react';
+import { Play, Key, FilePlus, CheckCircle, FileText, Receipt, Printer, Settings, FileCheck, AlertTriangle, ListTodo, Lock, Route, LayoutGrid, ClipboardList, LifeBuoy, RefreshCw } from 'lucide-react';
 import Layout from '../components/Layout';
 
 const ManualChoicePage: React.FC = () => {
@@ -12,6 +12,13 @@ const ManualChoicePage: React.FC = () => {
   };
 
   const manuals = [
+    {
+      path: '/manual/trip-flow',
+      title: 'Рейс от начала до конца',
+      desc: 'Шпаргалка: порядок действий за рейс',
+      icon: <Route size={24} />,
+      color: 'text-blue-600 bg-blue-100 dark:text-blue-300 dark:bg-blue-900/30'
+    },
     {
       path: '/manual/start-work',
       title: 'Начало работы',
@@ -95,6 +102,34 @@ const ManualChoicePage: React.FC = () => {
       desc: 'Как отправить скриншот ошибки',
       icon: <AlertTriangle size={24} />,
       color: 'text-red-500 bg-red-100 dark:bg-red-900/30'
+    },
+    {
+      path: '/manual/trip-tools',
+      title: 'Экран рейса и заказа',
+      desc: 'QR-код, печать, заметки, замечания по технике',
+      icon: <ClipboardList size={24} />,
+      color: 'text-amber-600 bg-amber-100 dark:text-amber-300 dark:bg-amber-900/30'
+    },
+    {
+      path: '/trailer-swap',
+      title: 'Правила перецепки',
+      desc: 'Топливо в полуприцепе: правило 240/240',
+      icon: <RefreshCw size={24} />,
+      color: 'text-blue-500 bg-blue-100 dark:bg-blue-900/30'
+    },
+    {
+      path: '/manual/app-sections',
+      title: 'Разделы приложения',
+      desc: 'Чат машины, SOS, документы, контакты, карта',
+      icon: <LayoutGrid size={24} />,
+      color: 'text-violet-600 bg-violet-100 dark:text-violet-300 dark:bg-violet-900/30'
+    },
+    {
+      path: '/manual/troubleshooting',
+      title: 'Если что-то не работает',
+      desc: 'Частые ситуации и что делать',
+      icon: <LifeBuoy size={24} />,
+      color: 'text-rose-600 bg-rose-100 dark:text-rose-300 dark:bg-rose-900/30'
     },
   ];
 

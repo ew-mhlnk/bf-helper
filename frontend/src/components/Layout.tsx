@@ -16,8 +16,9 @@ const Layout: React.FC<LayoutProps> = ({ title, children, showBack = true }) => 
 
   // Обновление title страницы браузера (вкладки/окна)
   useEffect(() => {
-    document.title = title ? `${title} — Справка` : 'Справка';
-  }, [title]);
+    const base = 'Справка TruckOffice';
+    document.title = title && location.pathname !== '/' ? `${title} — ${base}` : base;
+  }, [title, location.pathname]);
 
   // Обработка параметра скрытия хедера (?header=off&theme=light)
   useEffect(() => {

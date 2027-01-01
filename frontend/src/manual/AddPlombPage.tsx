@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Navigation, FileText, ZoomIn, X, PlayCircle, Video, Lock } from 'lucide-react';
 import Layout from '../components/Layout';
+import { WebVideo } from '../components/Manual';
 
 const AddPlombPage: React.FC = () => {
   const [enlargedMedia, setEnlargedMedia] = useState<{ type: 'img' | 'video'; src: string } | null>(null);
@@ -23,7 +24,7 @@ const AddPlombPage: React.FC = () => {
                 Видео-инструкция
               </h3>
               <p className="text-sm text-blue-900 dark:text-blue-200 leading-relaxed mt-1">
-                Можно сразу посмотреть видео или ознакомиться со скриншотами пошагово ниже.
+                Видео снято на прошлой версии приложения: кнопки выглядят немного иначе, порядок действий тот же. Актуальные скриншоты — в шагах ниже.
               </p>
             </div>
           </div>
@@ -58,12 +59,12 @@ const AddPlombPage: React.FC = () => {
           content={
             <div className="space-y-3">
               <p className="text-sm text-gray-800 dark:text-gray-200">
-                В меню текущего заказа нажмите на синюю кнопку <span className="font-bold">«Отправить документ»</span> (или значок <span className="font-bold">«+»</span>).
+                Откройте заказ, нажмите <span className="font-bold">круглую кнопку внизу справа</span> и выберите <span className="font-bold">«Отправить документ»</span>.
               </p>
               <MediaThumbnail
-                src="/photo/bf.png"
+                src="/photo/v27/action.png"
                 type="img"
-                onClick={() => openMedia('img', '/photo/bf.png')}
+                onClick={() => openMedia('img', '/photo/v27/action.png')}
               />
             </div>
           }
@@ -72,18 +73,18 @@ const AddPlombPage: React.FC = () => {
         {/* Шаг 3 */}
         <StepSection
           number={3}
-          title="Выбор типа «Фото Замок+Пломба»"
+          title="Выбор типа «Фото Замок + Пломба»"
           icon={<FileText size={20} className="text-white" />}
           headerColor="bg-amber-500"
           content={
             <div className="space-y-3">
               <p className="text-sm text-gray-800 dark:text-gray-200">
-                Перейдите в категорию <span className="font-bold">«Прочие документы»</span> и выберите из списка пункт <span className="font-bold">«Фото Замок+Пломба»</span>. Сделайте или прикрепите снимок.
+                Перейдите в категорию <span className="font-bold">«Прочие документы»</span> и выберите из списка пункт <span className="font-bold">«Фото Замок + Пломба»</span>. Затем выберите источник: сканер, камера или галерея — и сделайте или прикрепите снимок.
               </p>
               <MediaThumbnail
-                src="/photo/bf-1.png"
+                src="/photo/v27/doctypes.png"
                 type="img"
-                onClick={() => openMedia('img', '/photo/bf-1.png')}
+                onClick={() => openMedia('img', '/photo/v27/doctypes.png')}
               />
             </div>
           }
@@ -118,10 +119,10 @@ const MediaThumbnail = ({ src, type, onClick }: any) => (
     onClick={onClick}
   >
     {type === 'img' ? (
-      <img src={src} alt="Медиа" className="w-full object-cover max-h-60" />
+      <img src={src} alt="Медиа" className="w-full object-contain max-h-96" />
     ) : (
       <div className="relative w-full h-48 bg-gray-900 flex items-center justify-center">
-        <video src={src} className="w-full h-full object-cover opacity-60" />
+        <img src={src.replace(/\.mp4$/, '.jpg')} alt="Видео" className="w-full h-full object-cover object-top opacity-60" />
         <div className="absolute inset-0 flex items-center justify-center">
           <PlayCircle size={48} className="text-white opacity-90" />
         </div>
@@ -146,7 +147,7 @@ const ModalViewer = ({ media, onClose }: any) => {
         {media.type === 'img' ? (
           <img src={media.src} alt="View" className="max-w-full max-h-[85vh] rounded-lg shadow-2xl" />
         ) : (
-          <video src={media.src} controls autoPlay className="max-w-full max-h-[85vh] rounded-lg shadow-2xl" onClick={(e) => e.stopPropagation()} />
+          <WebVideo src={media.src} />
         )}
         <button className="absolute -top-12 right-0 p-2 text-white/80 hover:text-white bg-gray-800/50 rounded-full" onClick={onClose}>
           <X size={32} />

@@ -39,7 +39,7 @@ const AddReceiptPage: React.FC = () => {
                 </li>
                 <li className="flex gap-2">
                   <span className="font-bold text-blue-600 dark:text-blue-400">2.</span>
-                  Нажмите синюю кнопку <span className="font-bold">«+»</span> → Отправить документ.
+                  Нажмите <span className="font-bold">круглую кнопку внизу справа</span> → «Отправить документ».
                 </li>
                 <li className="flex gap-2">
                   <span className="font-bold text-blue-600 dark:text-blue-400">3.</span>
@@ -48,8 +48,8 @@ const AddReceiptPage: React.FC = () => {
               </ul>
               
               <div className="grid grid-cols-2 gap-2 mt-2">
-                 <ImageThumbnail src="/photo/10.png" onClick={() => setEnlargedImage('/photo/10.png')} />
-                 <ImageThumbnail src="/photo/17.png" onClick={() => setEnlargedImage('/photo/17.png')} />
+                 <ImageThumbnail src="/photo/v27/action.png" onClick={() => setEnlargedImage('/photo/v27/action.png')} />
+                 <ImageThumbnail src="/photo/v27/senddoc.png" onClick={() => setEnlargedImage('/photo/v27/senddoc.png')} />
               </div>
             </div>
           }
@@ -63,7 +63,7 @@ const AddReceiptPage: React.FC = () => {
           headerColor="bg-purple-600"
           content={
             <div className="space-y-3">
-              <p className="mb-2">Выберите вариант:</p>
+              <p className="mb-2">Выберите вариант (для чеков — сканер или галерея):</p>
               
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {/* Сканер */}
@@ -77,6 +77,7 @@ const AddReceiptPage: React.FC = () => {
                 <div className="p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-center">
                   <div className="flex justify-center mb-1 text-gray-600 dark:text-gray-400"><Camera size={24}/></div>
                   <div className="font-bold text-gray-900 dark:text-white text-sm">Камера</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">Для платежей недоступна</div>
                 </div>
 
                 {/* Галерея */}
@@ -86,7 +87,7 @@ const AddReceiptPage: React.FC = () => {
                 </div>
               </div>
 
-              <ImageThumbnail src="/photo/13.png" onClick={() => setEnlargedImage('/photo/13.png')} />
+              <ImageThumbnail src="/photo/v27/source-pay.png" onClick={() => setEnlargedImage('/photo/v27/source-pay.png')} />
             </div>
           }
         />
@@ -191,7 +192,7 @@ const ImageThumbnail = ({ src, onClick }: { src: string, onClick: () => void }) 
     className="relative group cursor-pointer rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm mt-2"
     onClick={onClick}
   >
-    <img src={src} alt="Скриншот" className="w-full object-cover max-h-60" />
+    <img src={src} alt="Скриншот" className="w-full object-contain max-h-96" />
     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
       <div className="bg-black/50 text-white px-3 py-1 rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 backdrop-blur-sm">
         <ZoomIn size={12} /> Увеличить

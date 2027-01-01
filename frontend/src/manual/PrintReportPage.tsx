@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Printer, Power, Bluetooth, Smartphone, FileText, ZoomIn, X, PlayCircle, AlertTriangle, MessageCircle } from 'lucide-react';
 import Layout from '../components/Layout';
+import { WebVideo } from '../components/Manual';
 
 const PrintReportPage: React.FC = () => {
   const [enlargedMedia, setEnlargedMedia] = useState<{ type: 'img' | 'video', src: string } | null>(null);
@@ -111,10 +112,9 @@ const PrintReportPage: React.FC = () => {
               <ol className="list-decimal list-inside space-y-1 text-sm text-gray-700 dark:text-gray-300">
                 <li>Заходим в «Рейсы» → Выбираем нужный рейс</li>
                 <li>Нажимаем на нужный <span className="font-bold">ЗАКАЗ</span></li>
-                <li>Нажимаем <span className="font-bold">«Отчеты»</span></li>
+                <li>Нажимаем <span className="font-bold">круглую кнопку внизу справа</span> → <span className="font-bold">«Печать»</span></li>
                 <li>Выбираем <span className="font-bold">«Температурный отчет»</span></li>
-                <li>Нажимаем <span className="font-bold">«Печать»</span></li>
-              </ol>
+                              </ol>
               <MediaThumbnail 
                 src="/photo/reis.mp4" 
                 type="video"
@@ -163,13 +163,7 @@ const PrintReportPage: React.FC = () => {
                 className="max-w-full max-h-[85vh] rounded-lg shadow-2xl"
               />
             ) : (
-              <video 
-                src={enlargedMedia.src}
-                controls
-                autoPlay
-                className="max-w-full max-h-[85vh] rounded-lg shadow-2xl"
-                onClick={(e) => e.stopPropagation()} // Чтобы клик по видео не закрывал модалку
-              />
+              <WebVideo src={enlargedMedia.src} />
             )}
 
             <button
@@ -226,7 +220,7 @@ const MediaThumbnail: React.FC<MediaProps> = ({ src, type, onClick }) => (
       <img src={src} alt="Медиа" className="w-full object-cover max-h-60" />
     ) : (
       <div className="relative w-full h-48 bg-gray-900 flex items-center justify-center">
-        <video src={src} className="w-full h-full object-cover opacity-60" />
+        <img src={src.replace(/\.mp4$/, '.jpg')} alt="Видео" className="w-full h-full object-cover object-top opacity-60" />
         <div className="absolute inset-0 flex items-center justify-center">
           <PlayCircle size={48} className="text-white opacity-90" />
         </div>
