@@ -1,201 +1,116 @@
 import React, { useState } from 'react';
-import { Play, Truck, Gauge, Wrench, CheckCircle, AlertTriangle, ZoomIn, X, ChevronRight } from 'lucide-react';
+import { Play, Truck, Gauge, Camera, Wrench, CheckCircle, AlertTriangle, Video } from 'lucide-react';
 import Layout from '../components/Layout';
+import { StepSection, Shots, VideoThumb, ModalViewer, Callout, Media } from '../components/Manual';
+
+const P = '/photo/v27';
 
 const OpenTripPage: React.FC = () => {
-  const [enlargedImage, setEnlargedImage] = useState<string | null>(null);
+  const [media, setMedia] = useState<Media>(null);
 
   return (
     <Layout title="Как открыть рейс">
       <div className="space-y-6 pb-8">
 
-        {/* ПРЕДУПРЕЖДЕНИЕ */}
-        <div className="p-4 rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-800 flex gap-3 items-start">
-          <div className="text-amber-600 dark:text-amber-400 shrink-0 mt-1">
-            <AlertTriangle size={24} />
+        <Callout tone="blue" icon={<Video size={24} />} title="Видео: весь процесс">
+          Открытие рейса от главного экрана до сообщения об успехе (около 2 минут). Оранжевый кружок показывает, куда нажимать.
+          <div className="mt-3">
+            <VideoThumb src={`${P}/open-full.mp4`} onOpen={setMedia} />
           </div>
-          <div>
-            <h3 className="font-bold text-amber-700 dark:text-amber-400 text-lg">
-              Важно знать
-            </h3>
-            <p className="text-amber-600/90 dark:text-amber-300/90 text-sm mt-1 leading-relaxed">
-              Рейс можно открыть только находясь на базе или при перецепке (радиус 1.5 км от машины).
-            </p>
-          </div>
-        </div>
+        </Callout>
 
-        {/* ШАГ 1: Начало */}
-        <StepSection 
-          number={1}
-          title="Запуск"
-          icon={<Play size={20} className="text-white" />}
-          headerColor="bg-blue-600"
-          content={
-            <div className="space-y-3">
-              <p>
-                Откройте раздел <span className="font-bold">«Рейсы»</span> и нажмите большую кнопку внизу экрана.
-              </p>
-              <ImageThumbnail src="/photo/3.png" onClick={() => setEnlargedImage('/photo/3.png')} />
-            </div>
-          }
-        />
+        <Callout tone="amber" icon={<AlertTriangle size={24} />} title="Важно знать">
+          Открывайте рейс, находясь у машины — на базе или при перецепке. Открытие состоит из
+          четырёх экранов: техника, показания приборов, фото техники и список проверки.
+          Кнопка «Далее» не сработает, пока не заполнены поля со звёздочкой <strong>*</strong>.
+        </Callout>
 
-        {/* ШАГ 2: Выбор техники */}
-        <StepSection 
-          number={2}
-          title="Тягач и прицеп"
-          icon={<Truck size={20} className="text-white" />}
-          headerColor="bg-indigo-600"
-          content={
-            <div className="space-y-3">
-              <p>
-                Выберите тягач и полуприцеп из списка.
-                <br />
-                <span className="text-sm text-gray-500 dark:text-gray-400">
-                  (В списке отображается только техника рядом с вами)
-                </span>
-              </p>
-              <ImageThumbnail src="/photo/4.png" onClick={() => setEnlargedImage('/photo/4.png')} />
-            </div>
-          }
-        />
-
-        {/* ШАГ 3: Приборы (Сетка фото) */}
-        <StepSection 
-          number={3}
-          title="Показания приборов"
-          icon={<Gauge size={20} className="text-white" />}
-          headerColor="bg-emerald-600"
-          content={
-            <div className="space-y-4">
-              <ul className="list-disc list-inside space-y-1 text-sm text-gray-700 dark:text-gray-300">
-                <li>Введите остаток топлива в тягаче</li>
-                <li>Введите остаток в рефе (если есть)</li>
-                <li>Сделайте фото одометра и датчиков</li>
-              </ul>
-              
-              {/* Сетка из 3 фото */}
-              <div className="grid grid-cols-3 gap-2">
-                {['/photo/5.png', '/photo/6.png', '/photo/7.png'].map((src, i) => (
-                  <div key={i} className="aspect-square relative group cursor-pointer rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700" onClick={() => setEnlargedImage(src)}>
-                    <img src={src} alt="Прибор" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs text-center text-gray-400 flex items-center justify-center gap-1">
-                <ZoomIn size={12} /> Нажмите на фото
-              </p>
-            </div>
-          }
-        />
-
-        {/* ШАГ 4: Техсостояние */}
-        <StepSection 
-          number={4}
-          title="Тех. состояние"
-          icon={<Wrench size={20} className="text-white" />}
-          headerColor="bg-orange-500"
-          content={
-            <div className="space-y-3">
-              <p>
-                Укажите замечания текстом (если есть).
-                Проставьте галочки, подтверждая исправность узлов.
-              </p>
-              <ImageThumbnail src="/photo/8.png" onClick={() => setEnlargedImage('/photo/8.png')} />
-            </div>
-          }
-        />
-
-        {/* ФИНАЛ */}
-        <div className="p-6 rounded-2xl bg-gradient-to-br from-green-600 to-teal-700 shadow-lg text-white text-center">
-          <div className="bg-white/20 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
-            <CheckCircle size={28} className="text-white" />
-          </div>
-          <h3 className="text-xl font-bold mb-2">Подтверждение</h3>
-          <p className="opacity-90 text-sm mb-4">
-            Проверьте данные. После нажатия «Начать» у вас будет 6 секунд на отмену.
+        <StepSection number={1} title="Запуск" icon={<Play size={20} className="text-white" />} headerColor="bg-blue-600">
+          <p>
+            Откройте раздел <strong>«Рейсы»</strong>. На вкладке <strong>«выполняется»</strong> нажмите
+            зелёную кнопку <strong>«Начать новый рейс»</strong> (или круглую кнопку «+» внизу справа).
           </p>
-          <div 
-            className="rounded-xl overflow-hidden cursor-pointer border-2 border-white/30 shadow-inner max-w-[200px] mx-auto"
-            onClick={() => setEnlargedImage('/photo/9.png')}
-          >
-            <img src="/photo/9.png" alt="Финал" className="w-full opacity-90 hover:opacity-100 transition-opacity" />
+          <Shots items={[`${P}/home.png`, `${P}/trips-empty.png`]} onOpen={setMedia} />
+        </StepSection>
+
+        <StepSection number={2} title="Тягач и прицеп" icon={<Truck size={20} className="text-white" />} headerColor="bg-indigo-600">
+          <ul className="list-disc list-inside space-y-1">
+            <li>Нажмите на поле <strong>«Автомобиль»</strong> и выберите тягач. Это поле обязательное.</li>
+            <li>Так же выберите <strong>«Прицеп»</strong> (нужен не для всех рейсов).</li>
+            <li>
+              В списке показана техника рядом с вами. Если нужной машины нет — включите
+              переключатель <strong>«Показать все»</strong> и найдите её по номеру через «Поиск».
+            </li>
+            <li>Нажмите <strong>«Далее»</strong>.</li>
+          </ul>
+          <Shots items={[`${P}/open-step1.png`, `${P}/open-pick.png`]} onOpen={setMedia} />
+        </StepSection>
+
+        <StepSection number={3} title="Показания приборов" icon={<Gauge size={20} className="text-white" />} headerColor="bg-emerald-600">
+          <ul className="list-disc list-inside space-y-1">
+            <li>Сверьте <strong>одометр</strong> и <strong>моточасы рефрижератора</strong> с приборами. Если цифры не совпадают — исправьте.</li>
+            <li>Рядом с каждым показанием нажмите <strong>«фото»</strong> и сфотографируйте прибор. Оба фото обязательные.</li>
+            <li>Впишите <strong>остаток топлива</strong> в тягаче и в прицепе.</li>
+            <li><strong>AdBlue</strong> и фото к нему заполняйте, если это нужно для вашей машины.</li>
+          </ul>
+          <p>
+            При нажатии на «фото» приложение спросит источник: <strong>сканер</strong>, <strong>камера</strong> или <strong>галерея</strong>.
+            Для приборов выбирайте «камера». После снимка на месте кнопки появится миниатюра.
+          </p>
+          <Shots items={[`${P}/open-step2.png`, `${P}/source.png`]} onOpen={setMedia} />
+        </StepSection>
+
+        <StepSection number={4} title="Фото техники (4 снимка)" icon={<Camera size={20} className="text-white" />} headerColor="bg-orange-600">
+          <p>
+            Приложение по очереди просит снять машину с четырёх точек. На схеме оранжевым отмечено,
+            откуда снимать сейчас. Нажмите <strong>«Сделать фото»</strong>, снимите и подтвердите.
+          </p>
+          <ol className="list-decimal list-inside space-y-1">
+            <li><strong>Перед тягача</strong> — спереди по центру, 3–5 м от кабины: вся кабина и номер.</li>
+            <li><strong>Левый бок тягача</strong> — 3–4 м: вся кабина и колёса тягача.</li>
+            <li><strong>Правый бок тягача</strong> — 3–4 м: вся кабина и колёса тягача.</li>
+            <li><strong>Левый борт прицепа</strong> — отойдите так, чтобы прицеп влез целиком.</li>
+          </ol>
+          <p>
+            Снятая точка становится зелёной. Неудачный кадр можно заменить кнопкой <strong>«Переснять»</strong>.
+            Когда все четыре точки зелёные — нажмите <strong>«Далее»</strong>.
+          </p>
+          <Shots items={[`${P}/open-step3.png`, `${P}/open-step3-done.png`]} onOpen={setMedia} />
+        </StepSection>
+
+        <StepSection number={5} title="Тех. состояние и список проверки" icon={<Wrench size={20} className="text-white" />} headerColor="bg-orange-500">
+          <ul className="list-disc list-inside space-y-1">
+            <li>Если есть замечания по технике — нажмите жёлтую кнопку <strong>«+»</strong>, опишите проблему и приложите фото.</li>
+            <li>
+              В <strong>«Списке для проверки»</strong> отметьте каждый пункт: зелёная галочка — есть,
+              крестик — нет. В списке топливные карты и приборы оплаты дорог (BelToll, Платон).
+            </li>
+            <li>Включите переключатель <strong>«Данные проверены и верны»</strong> — без него рейс не откроется.</li>
+          </ul>
+          <Shots items={[`${P}/open-step4.png`, `${P}/open-confirm.png`]} onOpen={setMedia} />
+        </StepSection>
+
+        <div className="p-6 rounded-2xl bg-gradient-to-br from-green-600 to-teal-700 shadow-lg text-white space-y-3">
+          <div className="flex items-center gap-3">
+            <CheckCircle size={28} className="shrink-0" />
+            <h3 className="text-xl font-bold">Подтверждение</h3>
           </div>
+          <p className="text-sm opacity-95">
+            Нажмите <strong>«Начать новый рейс»</strong>. Кнопка на несколько секунд превратится в
+            <strong> «Отменить действие»</strong> с обратным отсчётом — нажмите её, если ошиблись.
+            Если не нажимать, рейс откроется и появится на вкладке «выполняется».
+          </p>
+          <p className="text-sm opacity-95">
+            Открыли рейс по ошибке? В течение часа на карточке рейса есть кнопка <strong>«Отмена»</strong> с таймером.
+          </p>
+          <Shots items={[`${P}/open-timer.png`, `${P}/trip-active.png`]} onOpen={setMedia} />
         </div>
 
       </div>
 
-      {/* МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА ФОТО */}
-      {enlargedImage && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
-          onClick={() => setEnlargedImage(null)}
-        >
-          <div className="relative max-w-full max-h-full">
-            <img
-              src={enlargedImage}
-              alt="Увеличенное изображение"
-              className="max-w-full max-h-[90vh] rounded-lg shadow-2xl"
-            />
-            <button
-              className="absolute -top-12 right-0 p-2 text-white/80 hover:text-white bg-gray-800/50 rounded-full"
-              onClick={() => setEnlargedImage(null)}
-            >
-              <X size={32} />
-            </button>
-          </div>
-        </div>
-      )}
+      <ModalViewer media={media} onClose={() => setMedia(null)} />
     </Layout>
   );
 };
-
-// --- ВСПОМОГАТЕЛЬНЫЕ КОМПОНЕНТЫ ---
-
-// 1. Компонент Секции Шага
-interface StepProps {
-  number: number;
-  title: string;
-  icon: React.ReactNode;
-  headerColor: string;
-  content: React.ReactNode;
-}
-
-const StepSection: React.FC<StepProps> = ({ number, title, icon, headerColor, content }) => (
-  <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#1e1e1e] overflow-hidden shadow-sm">
-    {/* Заголовок шага */}
-    <div className="flex items-center gap-3 p-3 border-b border-gray-100 dark:border-gray-800">
-      <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-md ${headerColor}`}>
-        {icon}
-      </div>
-      <h3 className="font-bold text-gray-900 dark:text-white flex-1">
-        Шаг {number}: <span className="font-normal opacity-80">{title}</span>
-      </h3>
-    </div>
-    
-    {/* Контент шага */}
-    <div className="p-4 text-gray-700 dark:text-gray-300 leading-relaxed">
-      {content}
-    </div>
-  </div>
-);
-
-// 2. Компонент Миниатюры Картинки
-const ImageThumbnail = ({ src, onClick }: { src: string, onClick: () => void }) => (
-  <div 
-    className="relative group cursor-pointer rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm mt-2"
-    onClick={onClick}
-  >
-    <img src={src} alt="Скриншот" className="w-full object-cover max-h-60" />
-    
-    {/* Оверлей с лупой */}
-    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-      <div className="bg-black/50 text-white px-3 py-1 rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 backdrop-blur-sm">
-        <ZoomIn size={12} /> Увеличить
-      </div>
-    </div>
-  </div>
-);
 
 export default OpenTripPage;

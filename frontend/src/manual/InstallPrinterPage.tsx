@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Wifi, Download, SearchX, Settings, Printer, PlusCircle, Save, ZoomIn, X, PlayCircle, Building } from 'lucide-react';
 import Layout from '../components/Layout';
+import { WebVideo } from '../components/Manual';
 
 const InstallPrinterPage: React.FC = () => {
   const [enlargedMedia, setEnlargedMedia] = useState<{ type: 'img' | 'video', src: string } | null>(null);
@@ -231,7 +232,7 @@ const MediaThumbnail = ({ src, type, onClick }: any) => (
       <img src={src} alt="Медиа" className="w-full object-cover max-h-60" />
     ) : (
       <div className="relative w-full h-48 bg-gray-900 flex items-center justify-center">
-        <video src={src} className="w-full h-full object-cover opacity-60" />
+        <img src={src.replace(/\.mp4$/, '.jpg')} alt="Видео" className="w-full h-full object-cover object-top opacity-60" />
         <div className="absolute inset-0 flex items-center justify-center">
           <PlayCircle size={48} className="text-white opacity-90" />
         </div>
@@ -256,7 +257,7 @@ const ModalViewer = ({ media, onClose }: any) => {
         {media.type === 'img' ? (
           <img src={media.src} alt="View" className="max-w-full max-h-[85vh] rounded-lg shadow-2xl" />
         ) : (
-          <video src={media.src} controls autoPlay className="max-w-full max-h-[85vh] rounded-lg shadow-2xl" onClick={(e) => e.stopPropagation()} />
+          <WebVideo src={media.src} />
         )}
         <button className="absolute -top-12 right-0 p-2 text-white/80 hover:text-white bg-gray-800/50 rounded-full" onClick={onClose}>
           <X size={32} />

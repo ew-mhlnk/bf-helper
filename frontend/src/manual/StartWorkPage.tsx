@@ -42,7 +42,7 @@ const StartWorkPage: React.FC = () => {
           <StepCard 
             number={2} 
             icon={<User className="text-blue-500" />}
-            text="Посмотрите имя и фото в открывшемся меню."
+            text="Посмотрите имя и фото вверху открывшегося меню."
           />
 
           {/* Шаг 3 (Вариант ОК) */}
@@ -51,7 +51,7 @@ const StartWorkPage: React.FC = () => {
             icon={<CheckCircle className="text-green-500" />}
             borderColor="border-green-200 dark:border-green-900"
             bgColor="bg-green-50/50 dark:bg-green-900/10"
-            text={<span>Если это <span className="font-bold text-green-600 dark:text-green-400">вы</span> — нажмите на экран и работайте.</span>}
+            text={<span>Если это <span className="font-bold text-green-600 dark:text-green-400">вы</span> — нажмите на экран справа от меню и работайте.</span>}
           />
 
           {/* Шаг 4 (Вариант Ошибка) */}
@@ -60,7 +60,7 @@ const StartWorkPage: React.FC = () => {
             icon={<LogOut className="text-red-500" />}
             borderColor="border-red-200 dark:border-red-900"
             bgColor="bg-red-50/50 dark:bg-red-900/10"
-            text={<span>Если <span className="font-bold text-red-600 dark:text-red-400">чужой аккаунт</span> — нажмите «Выйти» и войдите под своими данными.</span>}
+            text={<span>Если <span className="font-bold text-red-600 dark:text-red-400">чужой аккаунт</span> — нажмите «Выйти» внизу меню и войдите под своими данными.</span>}
           />
         </div>
 
@@ -74,7 +74,7 @@ const StartWorkPage: React.FC = () => {
             onClick={() => setIsImageEnlarged(true)}
           >
             <img
-              src="/photo/1.png"
+              src="/photo/v27/menu.png"
               alt="Скриншот меню"
               className="w-full object-cover"
             />
@@ -102,7 +102,7 @@ const StartWorkPage: React.FC = () => {
         >
           <div className="relative max-w-full max-h-full">
             <img
-              src="/photo/1.png"
+              src="/photo/v27/menu.png"
               alt="Увеличенное изображение"
               className="max-w-full max-h-[90vh] rounded-lg shadow-2xl"
             />

@@ -49,10 +49,10 @@ const EssersErrorPage: React.FC = () => {
           content={
             <div className="space-y-3">
               <ol className="list-decimal list-inside space-y-2 text-sm text-gray-800 dark:text-gray-200">
-                <li>Откройте приложение <strong>TruckOffice</strong>.</li>
+                <li>Откройте приложение <strong>Truck Office Drivers</strong>.</li>
                 <li>Зайдите в раздел <strong>«Рейсы»</strong> и выберите нужный рейс.</li>
                 <li>Нажмите на выполняемый <strong>«Заказ»</strong>.</li>
-                <li>Нажмите синюю кнопку <strong>«Отправить документ»</strong>.</li>
+                <li>Нажмите круглую кнопку внизу справа и выберите <strong>«Отправить документ»</strong>.</li>
               </ol>
               <ImageThumbnail src="/photo/Essers1.png" onClick={() => setEnlargedImage('/photo/Essers1.png')} />
             </div>

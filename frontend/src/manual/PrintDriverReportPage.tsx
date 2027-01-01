@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FileText, Share2, Printer, Smartphone, ArrowLeft, Trash2, AlertTriangle, ZoomIn, X, PlayCircle, Info, Wifi } from 'lucide-react';
 import Layout from '../components/Layout';
+import { WebVideo } from '../components/Manual';
 
 const PrintDriverReportPage: React.FC = () => {
   const [enlargedMedia, setEnlargedMedia] = useState<{ type: 'img' | 'video', src: string } | null>(null);
@@ -75,8 +76,8 @@ const PrintDriverReportPage: React.FC = () => {
           content={
             <div className="space-y-3">
               <ol className="list-decimal list-inside space-y-1 text-sm">
-                <li>В приложении TruckDrivers выберите нужный рейс.</li>
-                <li>Нажмите кнопку <strong>Отчета</strong>.</li>
+                <li>В приложении Truck Office Drivers выберите нужный рейс.</li>
+                <li>Нажмите круглую кнопку внизу справа → <strong>«Печать»</strong> → <strong>«Реестр расходов»</strong>.</li>
                 <li>Дождитесь генерации PDF (откроется предпросмотр).</li>
               </ol>
               <MediaThumbnail src="/photo/Phase1.png" type="img" onClick={() => openMedia('img', '/photo/Phase1.png')} />
@@ -137,7 +138,7 @@ const PrintDriverReportPage: React.FC = () => {
           content={
             <div className="space-y-3">
               <p>Появится надпись «Режим ожидания».</p>
-              <p>Когда документы напечатаются, нажимайте треугольник <strong>«Назад»</strong> на телефоне, пока не вернетесь в приложение TruckDrivers.</p>
+              <p>Когда документы напечатаются, нажимайте треугольник <strong>«Назад»</strong> на телефоне, пока не вернетесь в приложение Truck Office Drivers.</p>
               <MediaThumbnail src="/photo/Phase4.png" type="img" onClick={() => openMedia('img', '/photo/Phase4.png')} />
             </div>
           }
@@ -198,7 +199,7 @@ const MediaThumbnail = ({ src, type, onClick }: any) => (
       <img src={src} alt="Медиа" className="w-full object-cover max-h-60" />
     ) : (
       <div className="relative w-full h-48 bg-gray-900 flex items-center justify-center">
-        <video src={src} className="w-full h-full object-cover opacity-60" />
+        <img src={src.replace(/\.mp4$/, '.jpg')} alt="Видео" className="w-full h-full object-cover object-top opacity-60" />
         <div className="absolute inset-0 flex items-center justify-center">
           <PlayCircle size={48} className="text-white opacity-90" />
         </div>
@@ -223,7 +224,7 @@ const ModalViewer = ({ media, onClose }: any) => {
         {media.type === 'img' ? (
           <img src={media.src} alt="View" className="max-w-full max-h-[85vh] rounded-lg shadow-2xl" />
         ) : (
-          <video src={media.src} controls autoPlay className="max-w-full max-h-[85vh] rounded-lg shadow-2xl" onClick={(e) => e.stopPropagation()} />
+          <WebVideo src={media.src} />
         )}
         <button className="absolute -top-12 right-0 p-2 text-white/80 hover:text-white bg-gray-800/50 rounded-full" onClick={onClose}>
           <X size={32} />

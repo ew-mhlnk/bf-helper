@@ -17,7 +17,12 @@ import InstallPrinterPage from './manual/InstallPrinterPage';
 import PrintDriverReportPage from './manual/PrintDriverReportPage';
 import EssersErrorPage from './manual/EssersErrorPage';
 import StatusWorkPage from './manual/StatusWorkPage';
-import AddPlombPage from './manual/AddPlombPage'; // Подключение новой страницы
+import AddPlombPage from './manual/AddPlombPage';
+import TripFlowPage from './manual/TripFlowPage';
+import AppSectionsPage from './manual/AppSectionsPage';
+import TripToolsPage from './manual/TripToolsPage';
+import TroubleshootingPage from './manual/TroubleshootingPage';
+// // Подключение новой страницы
 import AsianTripPage from './data/AsianTripPage';
 import EuropeanTripPage from './data/EuropeanTripPage';
 import ManchzhuriyaPage from './data/ManchzhuriyaPage';
@@ -85,6 +90,10 @@ function App() {
         <Route path="/manual/print-driver-report" element={<PrintDriverReportPage />} />
         <Route path="/manual/essers-error" element={<EssersErrorPage />} />
         <Route path="/manual/status-work" element={<StatusWorkPage />} />
+        <Route path="/manual/trip-flow" element={<TripFlowPage />} />
+        <Route path="/manual/app-sections" element={<AppSectionsPage />} />
+        <Route path="/manual/trip-tools" element={<TripToolsPage />} />
+        <Route path="/manual/troubleshooting" element={<TroubleshootingPage />} />
         <Route path="/manual/add-plomb" element={<AddPlombPage />} /> {/* Новый роут */}
 
         {/* Маршруты BY */}
